@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluções em Refrigeração & Serviços Elétricos | Atendimento Rápido</title>
+
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0A2540',     // Cor Primária: Azul Escuro
+                            tech: '#00A8E8',     // Cor Secundária: Azul Claro
+                            action: '#10B981',   // Cor de Ação/CTA: Verde Vibrante
+                            actionHover: '#059669',
+                            bgLight: '#F8FAFC'   // Fundo Neutro
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome CDN para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Animação personalizada de pulso para o botão do WhatsApp */
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 15px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .animate-pulse-whatsapp {
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-bgLight text-slate-800 font-sans antialiased">
+
+    <!-- CONFIGURAÇÃO DO WHATSAPP DO CLIENTE (Altere o número aqui) -->
+    <!-- Formato: 55 + DDD + NUMERO (Ex: 5511999999999) -->
+    <script>
+        const WHATSAPP_NUMBER = "553891321134";
+
+        // Função helper para gerar o link do WhatsApp com mensagem personalizada
+        function getWhatsAppLink(customMessage) {
+            const encodedMessage = encodeURIComponent(customMessage);
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+        }
+    </script>
+
+    <!-- 1. CABEÇALHO FIXO (Sticky Header) -->
+    <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md text-white border-b border-slate-700 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo Identidade (Raio + Floco de Neve) -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div
+                        class="flex items-center justify-center w-10 h-10 rounded-lg bg-brand-tech/20 border border-brand-tech text-brand-tech group-hover:scale-105 transition-transform">
+                        <i class="fa-solid font-bold fa-bolt text-amber-400 mr-0.5"></i>
+                        <i class="fa-regular fa-snowflake text-brand-tech"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight block leading-none">CLIMA & ELÉTRICA</span>
+                        <span class="text-xs text-brand-tech font-medium tracking-wider uppercase">Soluções
+                            Técnicas</span>
+                    </div>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#inicio" class="text-slate-200 hover:text-brand-tech transition-colors">Início</a>
+                    <a href="#refrigeracao"
+                        class="text-slate-200 hover:text-brand-tech transition-colors">Refrigeração</a>
+                    <a href="#eletrica" class="text-slate-200 hover:text-brand-tech transition-colors">Elétrica</a>
+                    <a href="#pmoc" class="text-slate-200 hover:text-brand-tech transition-colors">PMOC</a>
+                    <a href="#faq" class="text-slate-200 hover:text-brand-tech transition-colors">Dúvidas</a>
+                </nav>
+
+                <!-- Botão CTA Cabeçalho -->
+                <div class="hidden sm:block">
+                    <a href="#"
+                        onclick="this.href=getWhatsAppLink('Olá! Vim pelo site e gostaria de um orçamento rápido.');"
+                        target="_blank"
+                        class="bg-brand-action hover:bg-brand-actionHover text-white px-5 py-2.5 rounded-lg font-bold text-sm shadow-md transition-all flex items-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Chamar no WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Botão Mobile Menu Hamburger -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Expandível -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-b border-slate-700 px-4 pt-2 pb-6 space-y-3">
+            <a href="#inicio" class="block text-slate-200 hover:text-brand-tech py-2">Início</a>
+            <a href="#refrigeracao" class="block text-slate-200 hover:text-brand-tech py-2">Refrigeração</a>
+            <a href="#eletrica" class="block text-slate-200 hover:text-brand-tech py-2">Elétrica</a>
+            <a href="#pmoc" class="block text-slate-200 hover:text-brand-tech py-2">PMOC</a>
+            <a href="#faq" class="block text-slate-200 hover:text-brand-tech py-2">Dúvidas</a>
+            <a href="#" onclick="this.href=getWhatsAppLink('Olá! Vim pelo site e gostaria de um orçamento.');"
+                target="_blank"
+                class="w-full bg-brand-action text-center text-white py-3 rounded-lg font-bold block shadow-md">
+                <i class="fa-brands fa-whatsapp mr-2"></i> Chamar no WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (Dobra Principal) -->
+    <section id="inicio"
+        class="relative bg-gradient-to-b from-brand-dark to-slate-900 text-white pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden">
+        <!-- Detalhe decorativo de fundo -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute top-10 left-10 w-72 h-72 bg-brand-tech rounded-full filter blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-brand-action rounded-full filter blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+
+                <!-- Badge de Atendimento Rápido -->
+                <div
+                    class="inline-flex items-center space-x-2 bg-brand-tech/10 border border-brand-tech/30 rounded-full px-4 py-1.5 mb-6 text-brand-tech text-xs sm:text-sm font-semibold tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-brand-tech animate-ping"></span>
+                    <span>Atendimento Técnico Residencial e Comercial</span>
+                </div>
+
+                <!-- Título Impactante -->
+                <h1
+                    class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                    Soluções Eficientes em <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-tech to-cyan-300">Refrigeração</span>
+                    e <span class="text-amber-400">Instalações Elétricas</span>
+                </h1>
+
+                <!-- Subtítulo -->
+                <p class="text-lg sm:text-xl text-slate-300 mb-8 font-normal leading-relaxed">
+                    Evite prejuízos e riscos no seu imóvel. Garantimos execução ágil, com máxima segurança, conformidade
+                    técnica e total garantia nos serviços prestados.
+                </p>
+
+                <!-- Botão CTA Principal -->
+                <div class="mb-10">
+                    <a href="#"
+                        onclick="this.href=getWhatsAppLink('Olá! Preciso de um orçamento de urgência para minha residência/empresa.');"
+                        target="_blank"
+                        class="inline-flex items-center justify-center space-x-3 bg-brand-action hover:bg-brand-actionHover text-white text-lg sm:text-xl font-extrabold px-8 py-4 rounded-xl shadow-2xl transition-all transform hover:-translate-y-1 w-full sm:w-auto animate-pulse-whatsapp">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>SOLICITAR ORÇAMENTO AGORA</span>
+                    </a>
+                    <p class="text-xs text-slate-400 mt-2">Resposta média em menos de 5 minutos</p>
+                </div>
+
+                <!-- 3 Selos de Confiança -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-800 text-left">
+                    <div class="flex items-center space-x-3 bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
+                        <div class="text-brand-action text-xl shrink-0"><i class="fa-solid fa-bolt-lightning"></i></div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Atendimento Rápido</h4>
+                            <p class="text-xs text-slate-400">Prontidão para chamados</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-3 bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
+                        <div class="text-brand-action text-xl shrink-0"><i class="fa-solid fa-award"></i></div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Técnico Certificado</h4>
+                            <p class="text-xs text-slate-400">Normas NR-10 e NR-35</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-3 bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
+                        <div class="text-brand-action text-xl shrink-0"><i class="fa-solid fa-file-signature"></i></div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Orçamento Grátis</h4>
+                            <p class="text-xs text-slate-400">Sem compromisso</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. GRID DUAL DE SERVIÇOS -->
+    <section class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-xs font-extrabold text-brand-tech tracking-wider uppercase mb-2">Especialidades Técnicas
+            </h2>
+            <p class="text-3xl font-extrabold text-brand-dark sm:text-4xl">Serviços Profissionais com Garantia</p>
+            <p class="text-slate-600 mt-3">Soluções completas para residências, comércios e indústrias.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+
+            <!-- Coluna 1: Refrigeração -->
+            <div id="refrigeracao"
+                class="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-100 hover:shadow-xl transition-shadow relative overflow-hidden flex flex-col justify-between">
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-brand-tech/10 rounded-bl-full -mr-10 -mt-10 pointer-events-none">
+                </div>
+
+                <div>
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div
+                            class="w-14 h-14 rounded-xl bg-cyan-50 border border-brand-tech/30 flex items-center justify-center text-brand-tech text-2xl shrink-0">
+                            <i class="fa-regular fa-snowflake"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-brand-dark">Refrigeração & Climatização</h3>
+                            <p class="text-xs text-slate-500 font-medium">Conforto térmico e eficiência energética</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-action mt-1"></i>
+                            <div>
+                                <strong class="text-slate-900 block font-semibold">Higienização Química de
+                                    Ar-Condicionado</strong>
+                                <span class="text-sm text-slate-600">Eliminação de fungos, bactérias e maus odores com
+                                    aplicação de bactericida regulamentado.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-action mt-1"></i>
+                            <div>
+                                <strong class="text-slate-900 block font-semibold">Instalação Inverter &
+                                    Convencional</strong>
+                                <span class="text-sm text-slate-600">Instalação dentro das exigências dos fabricantes
+                                    para preservar a garantia total do seu aparelho.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-action mt-1"></i>
+                            <div>
+                                <strong class="text-slate-900 block font-semibold">Manutenção de Câmaras Frias &
+                                    Balcões</strong>
+                                <span class="text-sm text-slate-600">Atendimento emergencial para comércios,
+                                    supermercados e restaurantes.</span>
+                            </div>
+                        </li>
+                        <li id="pmoc" class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-action mt-1"></i>
+                            <div>
+                                <strong class="text-slate-900 block font-semibold">Contratos PMOC (Plano de
+                                    Manutenção)</strong>
+                                <span class="text-sm text-slate-600">Adequação à lei federal para empresas. Emissão de
+                                    laudo técnico completo.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#"
+                    onclick="this.href=getWhatsAppLink('Olá! Gostaria de um orçamento para serviços de REFRIGERAÇÃO / AR-CONDICIONADO.');"
+                    target="_blank"
+                    class="w-full bg-slate-900 hover:bg-brand-action text-white py-3.5 px-4 rounded-xl font-bold text-center transition-all flex items-center justify-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Orçamento para Refrigeração</span>
+                </a>
+            </div>
+
+            <!-- Coluna 2: Elétrica -->
+            <div id="eletrica"
+                class="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-100 hover:shadow-xl transition-shadow relative overflow-hidden flex flex-col justify-between">
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-bl-full -mr-10 -mt-10 pointer-events-none">
+                </div>
+
+                <div>
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div
+                            class="w-14 h-14 rounded-xl bg-amber-50 border border-amber-400/30 flex items-center justify-center text-amber-500 text-2xl shrink-0">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-brand-dark">Serviços Elétricos</h3>
+                            <p class="text-xs text-slate-500 font-medium">Segurança residencial e predial (NBR 5410)</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-action mt-1"></i>
+                            <div>
+                                <strong class="text-slate-900 block font-semibold">Troca e Montagem de Quadros
+                                    (QDG)</strong>
+                                <span class="text-sm text-slate-600">Dimensionamento correto de disjuntores, DR e DPS
+                                    para proteger seus eletrodomésticos.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-action mt-1"></i>
+                            <div>
+                                <strong class="text-slate-900 block font-semibold">Padrão de Entrada & Aumento de
+                                    Carga</strong>
+                                <span class="text-sm text-slate-600">Adequação técnica conforme exigências da
+                                    concessionária local de energia.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-action mt-1"></i>
+                            <div>
+                                <strong class="text-slate-900 block font-semibold">Diagnóstico de
+                                    Curtos-Circuitos</strong>
+                                <span class="text-sm text-slate-600">Localização e reparo rápido de falhas graves,
+                                    disjuntores caindo e fiação aquecida.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-action mt-1"></i>
+                            <div>
+                                <strong class="text-slate-900 block font-semibold">Instalações de Iluminação e Tomadas
+                                    220V</strong>
+                                <span class="text-sm text-slate-600">Pontos exclusivos para ar-condicionado, chuveiros,
+                                    torneiras elétricas e iluminação LED.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#"
+                    onclick="this.href=getWhatsAppLink('Olá! Gostaria de um orçamento para SERVIÇOS ELÉTRICOS.');"
+                    target="_blank"
+                    class="w-full bg-slate-900 hover:bg-brand-action text-white py-3.5 px-4 rounded-xl font-bold text-center transition-all flex items-center justify-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Orçamento para Elétrica</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. FERRAMENTA INTERATIVA: CALCULADORA DE BTU -->
+    <section class="py-16 bg-gradient-to-br from-brand-dark to-slate-900 text-white relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="bg-slate-800/80 backdrop-blur-md rounded-2xl p-6 sm:p-10 border border-slate-700 shadow-2xl">
+                <div class="text-center mb-8">
+                    <span class="text-brand-tech text-xs font-bold tracking-widest uppercase">Ferramenta
+                        Interativa</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Calculadora de BTU do
+                        Ar-Condicionado</h3>
+                    <p class="text-slate-300 text-sm mt-2">Descubra a potência ideal para o seu ambiente antes de
+                        comprar ou instalar!</p>
+                </div>
+
+                <form id="btuForm" class="space-y-6" onsubmit="event.preventDefault(); calculateBTU();">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <!-- Input m² -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-200 mb-2">Tamanho do Cômodo
+                                (m²)</label>
+                            <div class="relative">
+                                <input type="number" id="area" placeholder="Ex: 15" min="1" max="200" required
+                                    class="w-full bg-slate-900 border border-slate-600 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-tech">
+                                <span class="absolute right-4 top-3.5 text-slate-400 text-sm font-bold">m²</span>
+                            </div>
+                        </div>
+
+                        <!-- Incidência Sol -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-200 mb-2">Exposição ao Sol</label>
+                            <select id="sun"
+                                class="w-full bg-slate-900 border border-slate-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-tech">
+                                <option value="600">Pegar sol apenas da manhã (Pouco Sol)</option>
+                                <option value="800">Pegar sol à tarde inteira (Muito Sol)</option>
+                            </select>
+                        </div>
+
+                        <!-- Pessoas -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-200 mb-2">Nº de Pessoas no
+                                local</label>
+                            <input type="number" id="people" value="2" min="1" max="50" required
+                                class="w-full bg-slate-900 border border-slate-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-tech">
+                        </div>
+
+                        <!-- Eletrônicos -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-200 mb-2">Nº de
+                                Eletrodomésticos/Eletrônicos</label>
+                            <input type="number" id="appliances" value="1" min="0" max="50" required
+                                class="w-full bg-slate-900 border border-slate-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-tech">
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-brand-tech hover:bg-sky-400 text-brand-dark font-extrabold py-3.5 rounded-xl transition-colors shadow-lg">
+                        <i class="fa-solid fa-calculator mr-2"></i> CALCULAR POTÊNCIA NECESSÁRIA
+                    </button>
+                </form>
+
+                <!-- Container do Resultado (Escondido por padrão) -->
+                <div id="resultBox"
+                    class="hidden mt-8 p-6 bg-slate-900/90 rounded-xl border border-brand-tech/50 text-center animate-fade-in">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Recomendação Técnica
+                        Estimada:</p>
+                    <div id="btuResult" class="text-3xl sm:text-4xl font-extrabold text-brand-tech my-2">-- BTU/h</div>
+                    <p id="btuCommercial" class="text-sm text-slate-300 mb-6">Aparelho comercial sugerido: <strong
+                            class="text-white">--</strong></p>
+
+                    <a id="btuWhatsappBtn" href="#" target="_blank"
+                        class="inline-flex items-center space-x-2 bg-brand-action hover:bg-brand-actionHover text-white px-6 py-3 rounded-lg font-bold text-sm shadow-md transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Solicitar Instalação para Este Tamanho</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PROVA SOCIAL & MARCAS ATENDIDAS -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-extrabold text-brand-tech tracking-wider uppercase mb-2">Depoimentos & Marcas
+                </h2>
+                <p class="text-3xl font-extrabold text-brand-dark">Quem Compra e Aprova</p>
+            </div>
+
+            <!-- Grid Depoimentos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+
+                <div class="bg-brand-bgLight p-6 rounded-2xl border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 mb-3 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm italic mb-4">"Serviço impecável. Resolveram o problema de um
+                            curto no meu restaurante em pleno sábado à noite. Profissionais extremamente honestos!"</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-slate-300 font-bold flex items-center justify-center text-slate-700 text-sm">
+                            RC</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">Ricardo Carvalho</h4>
+                            <span class="text-xs text-slate-500">Comerciante</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-bgLight p-6 rounded-2xl border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 mb-3 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm italic mb-4">"Fiz a limpeza dos meus 3 condicionadores de ar e
+                            a troca do padrão de energia da minha casa. Instalação rápida, limpa e preco justo."</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-slate-300 font-bold flex items-center justify-center text-slate-700 text-sm">
+                            MS</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">Mariana Souza</h4>
+                            <span class="text-xs text-slate-500">Cliente Residencial</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-bgLight p-6 rounded-2xl border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 mb-3 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm italic mb-4">"Fechamos o contrato PMOC do escritório e o
+                            serviço é de altíssimo padrão técnico. Emitiram a nota e laudo rapidamente."</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-slate-300 font-bold flex items-center justify-center text-slate-700 text-sm">
+                            FA</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">Fernando Almeida</h4>
+                            <span class="text-xs text-slate-500">Gerente de Operações</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Marcas Atendidas -->
+            <div class="border-t border-slate-200 pt-10">
+                <p class="text-center text-xs font-bold text-slate-400 tracking-wider uppercase mb-6">Trabalhamos com as
+                    Principais Marcas do Mercado</p>
+                <div
+                    class="flex flex-wrap items-center justify-center gap-8 md:gap-12 opacity-75 font-semibold text-slate-600 text-lg sm:text-xl">
+                    <span>DAIKIN</span>
+                    <span>FUJITSU</span>
+                    <span>LG</span>
+                    <span>SCHNEIDER</span>
+                    <span>WEG</span>
+                    <span>CARRIER</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. FAQ INTERATIVO (ACCORDION) -->
+    <section id="faq" class="py-16 bg-brand-bgLight border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center mb-12">
+                <h2 class="text-xs font-extrabold text-brand-tech tracking-wider uppercase mb-2">Tire suas dúvidas</h2>
+                <p class="text-3xl font-extrabold text-brand-dark">Perguntas Frequentes</p>
+            </div>
+
+            <div class="space-y-4">
+
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <button
+                        class="faq-toggle w-full px-6 py-4 text-left font-bold text-brand-dark flex justify-between items-center focus:outline-none">
+                        <span>Qual é o prazo de garantia dos serviços prestados?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-tech transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-600 text-sm border-t border-slate-100 pt-3">
+                        Oferecemos garantia de 90 dias para serviços de manutenção e reparos, e até 1 ano para
+                        instalações completas executadas de acordo com as especificações técnicas recomendadas.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <button
+                        class="faq-toggle w-full px-6 py-4 text-left font-bold text-brand-dark flex justify-between items-center focus:outline-none">
+                        <span>Vocês emitem Nota Fiscal e Laudo Técnico (PMOC)?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-tech transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-600 text-sm border-t border-slate-100 pt-3">
+                        Sim! Emitimos Nota Fiscal para todos os serviços executados. Também fornecemos Laudo Técnico e
+                        elaboramos o PMOC oficial para empresas e comércios.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <button
+                        class="faq-toggle w-full px-6 py-4 text-left font-bold text-brand-dark flex justify-between items-center focus:outline-none">
+                        <span>Como funciona a taxa de visita técnica?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-tech transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-600 text-sm border-t border-slate-100 pt-3">
+                        Para a maioria dos orçamentos de instalação, o orçamento é 100% gratuito via WhatsApp ou
+                        foto/vídeo do local. Para diagnósticos complexos que exijam deslocamento e teste de carga,
+                        informamos antecipadamente o valor da avaliação, que é abatido do serviço final se aprovado.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <button
+                        class="faq-toggle w-full px-6 py-4 text-left font-bold text-brand-dark flex justify-between items-center focus:outline-none">
+                        <span>Qual o tempo médio para atendimento emergencial de elétrica?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-tech transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-600 text-sm border-t border-slate-100 pt-3">
+                        Priorizamos chamados de emergência (falta de fase, curtos e risco de incêndio). Nosso tempo de
+                        deslocamento costuma ser entre 30 a 90 minutos dependendo da sua localização.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 7. RODAPÉ (FOOTER) -->
+    <footer class="bg-brand-dark text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+
+                <div>
+                    <div class="flex items-center space-x-2 text-white font-extrabold text-lg mb-3">
+                        <i class="fa-solid fa-bolt text-amber-400"></i>
+                        <i class="fa-regular fa-snowflake text-brand-tech"></i>
+                        <span>CLIMA & ELÉTRICA</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Empresa especializada em soluções de climatização e engenharia de manutenção elétrica.
+                        Qualidade, pontualidade e segurança para seu patrimônio.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-sm font-bold mb-3">Contato Direto</h4>
+                    <ul class="text-xs space-y-2">
+                        <li><i class="fa-brands fa-whatsapp text-brand-action mr-2"></i> WhatsApp: Atendimento Imediato
+                        </li>
+                        <li><i class="fa-solid fa-clock text-brand-tech mr-2"></i> Horário: Segunda a Sábado - 07h às
+                            19h</li>
+                        <li><i class="fa-solid fa-shield-halved text-brand-tech mr-2"></i> Atendimento Emergencial 24h
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-sm font-bold mb-3">Segurança e Certificação</h4>
+                    <p class="text-xs text-slate-400 mb-3">Serviços executados rigorosamente de acordo com as normas NBR
+                        5410, NR-10 e regulamentações da ANVISA.</p>
+                    <span
+                        class="inline-block bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded border border-slate-700">CNPJ
+                        & NF Emitida</span>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-800 pt-6 text-center text-xs text-slate-500">
+                &copy; <span id="year"></span> Clima & Elétrica. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 8. BOTÃO FLUTUANTE DO WHATSAPP (FIXO) -->
+    <a href="#" onclick="this.href=getWhatsAppLink('Olá! Preciso de um atendimento rápido. Pode me ajudar?');"
+        target="_blank" aria-label="Atendimento via WhatsApp"
+        class="fixed bottom-6 right-6 z-50 bg-brand-action hover:bg-brand-actionHover text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl flex items-center space-x-3 transition-transform transform hover:scale-105 animate-pulse-whatsapp">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <div class="hidden sm:block text-left leading-tight">
+            <span class="block text-xs font-semibold opacity-90">Dúvidas ou Chamados?</span>
+            <span class="block text-sm font-extrabold">Atendimento 24h</span>
+        </div>
+    </a>
+
+    <!-- LÓGICA JAVASCRIPT PURO -->
+    <script>
+        // Atualiza o ano dinamicamente no footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ Accordion
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+
+                // Toggle visibility
+                content.classList.toggle('hidden');
+
+                // Rotaciona o ícone
+                if (content.classList.contains('hidden')) {
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Calculadora de BTU
+        function calculateBTU() {
+            const area = parseFloat(document.getElementById('area').value);
+            const sunFactor = parseInt(document.getElementById('sun').value);
+            const people = parseInt(document.getElementById('people').value);
+            const appliances = parseInt(document.getElementById('appliances').value);
+
+            if (isNaN(area) || area <= 0) {
+                return;
+            }
+
+            // Cálculo base: (Área * Fator Sol) + ((Pessoas - 1) * 600) + (Eletrônicos * 600)
+            const extraPeople = Math.max(0, people - 1);
+            const totalBTU = (area * sunFactor) + (extraPeople * 600) + (appliances * 600);
+
+            // Sugestão Comercial mais próxima
+            let commercialBTU = 9000;
+            if (totalBTU <= 9000) commercialBTU = 9000;
+            else if (totalBTU <= 12000) commercialBTU = 12000;
+            else if (totalBTU <= 18000) commercialBTU = 18000;
+            else if (totalBTU <= 24000) commercialBTU = 24000;
+            else if (totalBTU <= 30000) commercialBTU = 30000;
+            else commercialBTU = 36000;
+
+            // Exibe resultado
+            const resultBox = document.getElementById('resultBox');
+            const btuResult = document.getElementById('btuResult');
+            const btuCommercial = document.getElementById('btuCommercial');
+            const btuWhatsappBtn = document.getElementById('btuWhatsappBtn');
+
+            btuResult.textContent = `${totalBTU.toLocaleString('pt-BR')} BTU/h`;
+            btuCommercial.innerHTML = `Aparelho comercial recomendado: <strong class="text-white">${commercialBTU.toLocaleString('pt-BR')} BTUs</strong>`;
+
+            // Atualiza link do botão da calculadora
+            const msg = `Olá! Calculei no site que preciso de um Ar-Condicionado de ${commercialBTU} BTUs para um cômodo de ${area}m². Gostaria de um orçamento de instalação!`;
+            btuWhatsappBtn.href = getWhatsAppLink(msg);
+
+            resultBox.classList.remove('hidden');
+        }
+    </script>
+</body>
+
+</html>
