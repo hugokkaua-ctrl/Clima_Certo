@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://app-clima-certo.vercel.app/
+Sitemap: https://app-clima-certo.vercel.app/sitemap.xml
